@@ -1,0 +1,23 @@
+# ============================================================
+# application.yml：只放"本地固定不变"的配置
+# 数据库 / Redis / 日志级别 → 已挪到 Nacos（common.yaml + account-service-dev.yaml）
+# Nacos 连接 / 注册信息 → 在 bootstrap.yml
+# ============================================================
+server:
+  port: 18081
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: account-service
+
+# ===== MyBatis-Plus（本地固定） =====
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.example.entity
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto

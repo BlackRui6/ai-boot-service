@@ -1,0 +1,70 @@
+﻿
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v2.5.0)
+
+2026-12-23 11:20:10.824  INFO 19444 --- [           main] c.a.n.c.c.impl.LocalConfigInfoProcessor  : LOCAL_SNAPSHOT_PATH:C:\Users\black\nacos\config
+2026-12-23 11:20:13.456  WARN 19444 --- [           main] c.a.c.n.c.NacosPropertySourceBuilder     : Ignore the empty nacos configuration and get it based on dataId[auth-service] & group[DEFAULT_GROUP]
+2026-12-23 11:20:13.484  WARN 19444 --- [           main] c.a.c.n.c.NacosPropertySourceBuilder     : Ignore the empty nacos configuration and get it based on dataId[auth-service.yaml] & group[DEFAULT_GROUP]
+2026-12-23 11:20:13.524  INFO 19444 --- [           main] c.a.nacos.client.config.utils.JvmUtil    : isMultiInstance:false
+2026-12-23 11:20:13.544  INFO 19444 --- [           main] b.c.PropertySourceBootstrapConfiguration : Located property source: [BootstrapPropertySource {name='bootstrapProperties-auth-service-dev.yaml,DEFAULT_GROUP'}, BootstrapPropertySource {name='bootstrapProperties-auth-service.yaml,DEFAULT_GROUP'}, BootstrapPropertySource {name='bootstrapProperties-auth-service,DEFAULT_GROUP'}]
+2026-12-23 11:20:13.768  INFO 19444 --- [           main] com.example.auth.AuthApplication         : The following profiles are active: dev
+2026-12-23 11:20:24.090  INFO 19444 --- [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=0f41b960-ab79-3e23-b992-a11e353e6f8d
+2026-12-23 11:20:27.111  INFO 19444 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2026-12-23 11:20:27.263  INFO 19444 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-23 11:20:27.263  INFO 19444 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.46]
+2026-12-23 11:20:27.892  INFO 19444 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-23 11:20:27.892  INFO 19444 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 13687 ms
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.3 
+2026-12-23 11:20:34.697  WARN 19444 --- [           main] c.b.m.core.metadata.TableInfoHelper      : Can not find table primary key in Class: "com.example.auth.entity.SysRoleMenu".
+2026-12-23 11:20:34.697  WARN 19444 --- [           main] c.b.m.core.injector.DefaultSqlInjector   : class com.example.auth.entity.SysRoleMenu ,Not found @TableId annotation, Cannot use Mybatis-Plus 'xxById' Method.
+2026-12-23 11:20:37.440  INFO 19444 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-23 11:20:39.084  INFO 19444 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-23 11:20:42.166  INFO 19444 --- [           main] com.alibaba.nacos.client.naming          : initializer namespace from System Property :null
+2026-12-23 11:20:42.167  INFO 19444 --- [           main] com.alibaba.nacos.client.naming          : initializer namespace from System Environment :null
+2026-12-23 11:20:42.169  INFO 19444 --- [           main] com.alibaba.nacos.client.naming          : initializer namespace from System Property :null
+2026-12-23 11:20:42.828  INFO 19444 --- [           main] com.alibaba.nacos.client.naming          : new ips(1) service: DEFAULT_GROUP@@auth-service@@DEFAULT -> [{"instanceId":"127.0.0.1#8080#DEFAULT#DEFAULT_GROUP@@auth-service","ip":"127.0.0.1","port":8080,"weight":1.0,"healthy":true,"enabled":true,"ephemeral":true,"clusterName":"DEFAULT","serviceName":"DEFAULT_GROUP@@auth-service","metadata":{"preserved.register.source":"SPRING_CLOUD"},"instanceHeartBeatInterval":5000,"instanceHeartBeatTimeOut":15000,"ipDeleteTimeout":30000}]
+2026-12-23 11:20:42.885  INFO 19444 --- [           main] com.alibaba.nacos.client.naming          : current ips:(1) service: DEFAULT_GROUP@@auth-service@@DEFAULT -> [{"instanceId":"127.0.0.1#8080#DEFAULT#DEFAULT_GROUP@@auth-service","ip":"127.0.0.1","port":8080,"weight":1.0,"healthy":true,"enabled":true,"ephemeral":true,"clusterName":"DEFAULT","serviceName":"DEFAULT_GROUP@@auth-service","metadata":{"preserved.register.source":"SPRING_CLOUD"},"instanceHeartBeatInterval":5000,"instanceHeartBeatTimeOut":15000,"ipDeleteTimeout":30000}]
+2026-12-23 11:20:42.996  WARN 19444 --- [           main] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'; nested exception is org.springframework.boot.web.server.PortInUseException: Port 8080 is already in use
+2026-12-23 11:20:42.999  INFO 19444 --- [           main] com.alibaba.nacos.client.naming          : com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown begin
+2026-12-23 11:20:42.999  INFO 19444 --- [           main] com.alibaba.nacos.client.naming          : com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown stop
+2026-12-23 11:20:42.999  INFO 19444 --- [           main] com.alibaba.nacos.client.naming          : com.alibaba.nacos.client.naming.core.HostReactor do shutdown begin
+2026-12-23 11:20:43.554  INFO 19444 --- [g.push.receiver] com.alibaba.nacos.client.naming          : received push data: {"type":"dom","data":"{\"name\":\"DEFAULT_GROUP@@auth-service\",\"clusters\":\"DEFAULT\",\"cacheMillis\":10000,\"hosts\":[{\"instanceId\":\"127.0.0.1#8080#DEFAULT#DEFAULT_GROUP@@auth-service\",\"ip\":\"127.0.0.1\",\"port\":8080,\"weight\":1.0,\"healthy\":true,\"enabled\":true,\"ephemeral\":true,\"clusterName\":\"DEFAULT\",\"serviceName\":\"DEFAULT_GROUP@@auth-service\",\"metadata\":{\"preserved.register.source\":\"SPRING_CLOUD\"},\"instanceHeartBeatInterval\":5000,\"instanceHeartBeatTimeOut\":15000,\"ipDeleteTimeout\":30000}],\"lastRefTime\":1797996043334,\"checksum\":\"\",\"allIPs\":false,\"reachProtectionThreshold\":false,\"valid\":true}","lastRefTime":72938265754989} from /192.168.123.19
+2026-12-23 11:20:43.947  INFO 19444 --- [           main] com.alibaba.nacos.client.naming          : com.alibaba.nacos.client.naming.core.PushReceiver do shutdown begin
+2026-12-23 11:20:46.980  INFO 19444 --- [           main] com.alibaba.nacos.client.naming          : com.alibaba.nacos.client.naming.core.PushReceiver do shutdown stop
+2026-12-23 11:20:46.981  INFO 19444 --- [           main] com.alibaba.nacos.client.naming          : com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown begin
+2026-12-23 11:20:49.991  INFO 19444 --- [           main] com.alibaba.nacos.client.naming          : com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown stop
+2026-12-23 11:20:49.992  INFO 19444 --- [           main] com.alibaba.nacos.client.naming          : com.alibaba.nacos.client.naming.core.HostReactor do shutdown stop
+2026-12-23 11:20:49.992  INFO 19444 --- [           main] com.alibaba.nacos.client.naming          : com.alibaba.nacos.client.naming.net.NamingProxy do shutdown begin
+2026-12-23 11:20:49.993  WARN 19444 --- [           main] com.alibaba.nacos.client.naming          : [NamingHttpClientManager] Start destroying NacosRestTemplate
+2026-12-23 11:20:49.993  WARN 19444 --- [           main] com.alibaba.nacos.client.naming          : [NamingHttpClientManager] Destruction of the end
+2026-12-23 11:20:49.993  INFO 19444 --- [           main] c.a.n.client.identify.CredentialWatcher  : [null] CredentialWatcher is stopped
+2026-12-23 11:20:49.993  INFO 19444 --- [           main] c.a.n.client.identify.CredentialService  : [null] CredentialService is freed
+2026-12-23 11:20:49.994  INFO 19444 --- [           main] com.alibaba.nacos.client.naming          : com.alibaba.nacos.client.naming.net.NamingProxy do shutdown stop
+2026-12-23 11:20:49.996  INFO 19444 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-23 11:20:50.067  INFO 19444 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-12-23 11:20:50.072  INFO 19444 --- [           main] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2026-12-23 11:20:50.128  INFO 19444 --- [           main] ConditionEvaluationReportLoggingListener : 
+
+Error starting ApplicationContext. To display the conditions report re-run your application with 'debug' enabled.
+2026-12-23 11:20:50.305 ERROR 19444 --- [           main] o.s.b.d.LoggingFailureAnalysisReporter   : 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8080 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8080 or configure this application to listen on another port.
+

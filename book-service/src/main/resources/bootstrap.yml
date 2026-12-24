@@ -1,0 +1,25 @@
+# ============================================================
+# bootstrap.yml：比 application.yml 更早加载，专门放"连配置中心"的信息
+# book-service 有自己独立的数据源配置（book_db），不引用 common.yaml
+# ============================================================
+spring:
+  application:
+    name: book-service
+  profiles:
+    active: dev
+  cloud:
+    nacos:
+      # ===== 配置中心：拉取 book-service-dev.yaml =====
+      config:
+        server-addr: 127.0.0.1:30848
+        username: nacos
+        password: nacos
+        file-extension: yaml
+        # 注意：不引用 common.yaml（它的数据源指向 account_db，不是 book_db）
+      # ===== 服务注册 =====
+      discovery:
+        server-addr: 127.0.0.1:30848
+        username: nacos
+        password: nacos
+        ip: 127.0.0.1
+        port: 8083

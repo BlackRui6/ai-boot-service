@@ -1,0 +1,24 @@
+# ============================================================
+# bootstrap.yml：比 application.yml 更早加载，专门放"连配置中心"的信息
+# bootai-service 有自己独立的数据源配置（bootai_db），不引用 common.yaml
+# ============================================================
+spring:
+  application:
+    name: bootai-service
+  profiles:
+    active: dev
+  cloud:
+    nacos:
+      # ===== 配置中心：拉取 bootai-service-dev.yaml =====
+      config:
+        server-addr: 127.0.0.1:30848
+        username: nacos
+        password: nacos
+        file-extension: yaml
+      # ===== 服务注册 =====
+      discovery:
+        server-addr: 127.0.0.1:30848
+        username: nacos
+        password: nacos
+        ip: 127.0.0.1
+        port: 8084

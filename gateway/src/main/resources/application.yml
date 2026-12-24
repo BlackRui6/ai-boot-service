@@ -1,0 +1,63 @@
+server:
+  port: 9000
+
+# JWT 密钥（必须与 auth-service 一致，网关要验签）
+jwt:
+  secret: cloud-app-secret-key-please-change-in-production-12345678
+
+spring:
+  application:
+    name: gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:30848   # Nacos 地址（minikube 代理）
+        username: nacos
+        password: nacos
+        ip: 127.0.0.1
+        port: 9000
+    gateway:
+      discovery:
+        locator:
+          enabled: false              # 关闭按服务名自动路由（鉴权拉实例被403，不可靠）
+      routes:
+        # 认证模块：前端 /api/auth/auth/login → StripPrefix=2 → /auth/login
+        - id: auth-service
+          uri: http://127.0.0.1:8080
+          predicates:
+            - Path=/api/auth/**
+          filters:
+            - StripPrefix=2
+        # 记账模块：前端 /api/account/bill-books
+        # account-service 的 context-path=/api，controller=/bill-books → 实际要 /api/bill-books
+        # RewritePath：把 /api/account/(.*) 重写为 /api/\1
+        - id: account-service
+          uri: http://127.0.0.1:18081
+          predicates:
+            - Path=/api/account/**
+          filters:
+            - RewritePath=/api/account/(?<segment>.*), /api/$\{segment}
+        # 天气模块：前端 /api/weather/weather/query
+        # StripPrefix=2 去掉 /api/weather → /weather/query
+        - id: weather-service
+          uri: http://127.0.0.1:8082
+          predicates:
+            - Path=/api/weather/**
+          filters:
+            - StripPrefix=2
+        # 图书模块：book-service 的 controller 是 /book/**
+        # 前端 /api/book/book/list → StripPrefix=2 去掉 /api/book → /book/list
+        - id: book-service
+          uri: http://127.0.0.1:8083
+          predicates:
+            - Path=/api/book/**
+          filters:
+            - StripPrefix=2
+        # BootAI 模块：bootai-service 的 controller 是 /bootai/**
+        # 前端 /api/bootai/bootai/dashboard → StripPrefix=2 去掉 /api/bootai → /bootai/dashboard
+        - id: bootai-service
+          uri: http://127.0.0.1:8084
+          predicates:
+            - Path=/api/bootai/**
+          filters:
+            - StripPrefix=2

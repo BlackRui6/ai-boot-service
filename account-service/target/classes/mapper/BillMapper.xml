@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.BillMapper">
+
+    <resultMap id="BillMap" type="com.example.entity.Bill">
+        <id property="id" column="id"/>
+        <result property="billBookId" column="bill_book_id"/>
+        <result property="categoryId" column="category_id"/>
+        <result property="type" column="type"/>
+        <result property="amount" column="amount"/>
+        <result property="billDate" column="bill_date"/>
+        <result property="note" column="note"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <select id="selectByBookIdOrderByDate" resultMap="BillMap">
+        SELECT * FROM bill WHERE bill_book_id = #{bookId} ORDER BY bill_date DESC
+    </select>
+
+    <select id="selectByBookIdAndDateRange" resultMap="BillMap">
+        SELECT * FROM bill
+        WHERE bill_book_id = #{bookId}
+          AND bill_date BETWEEN #{start} AND #{end}
+        ORDER BY bill_date DESC
+    </select>
+
+    <select id="sumByBookIdAndType" resultType="java.math.BigDecimal">
+        SELECT COALESCE(SUM(amount), 0) FROM bill
+        WHERE bill_book_id = #{bookId} AND type = #{type}
+    </select>
+
+    <select id="sumByBookIdAndTypeAndDateRange" resultType="java.math.BigDecimal">
+        SELECT COALESCE(SUM(amount), 0) FROM bill
+        WHERE bill_book_id = #{bookId}
+          AND type = #{type}
+          AND bill_date BETWEEN #{start} AND #{end}
+    </select>
+
+    <select id="sumByCategory" resultType="java.util.Map">
+        SELECT category_id AS categoryId, type AS type, COALESCE(SUM(amount), 0) AS amount
+        FROM bill
+        WHERE bill_book_id = #{bookId}
+        <if test="type != null">AND type = #{type}</if>
+        <if test="start != null and end != null">AND bill_date BETWEEN #{start} AND #{end}</if>
+        GROUP BY category_id, type
+        ORDER BY amount DESC
+    </select>
+
+    <select id="sumByDate" resultType="java.util.Map">
+        SELECT bill_date AS billDate, type AS type, COALESCE(SUM(amount), 0) AS amount
+        FROM bill
+        WHERE bill_book_id = #{bookId}
+        <if test="start != null and end != null">AND bill_date BETWEEN #{start} AND #{end}</if>
+        GROUP BY bill_date, type
+        ORDER BY bill_date ASC
+    </select>
+
+</mapper>
