@@ -1,0 +1,15 @@
+E:\project\cloud-app\auth-service\src\main\java\com\example\auth\service\MenuService.java
+E:\project\cloud-app\auth-service\src\main\java\com\example\auth\controller\AuthController.java
+E:\project\cloud-app\auth-service\src\main\java\com\example\auth\service\impl\MenuServiceImpl.java
+E:\project\cloud-app\auth-service\src\main\java\com\example\auth\util\JwtUtil.java
+E:\project\cloud-app\auth-service\src\main\java\com\example\auth\entity\User.java
+E:\project\cloud-app\auth-service\src\main\java\com\example\auth\mapper\UserMapper.java
+E:\project\cloud-app\auth-service\src\main\java\com\example\auth\entity\SysMenu.java
+E:\project\cloud-app\auth-service\src\main\java\com\example\auth\mapper\SysRoleMenuMapper.java
+E:\project\cloud-app\auth-service\src\main\java\com\example\auth\controller\RoleController.java
+E:\project\cloud-app\auth-service\src\main\java\com\example\auth\entity\SysRoleMenu.java
+E:\project\cloud-app\auth-service\src\main\java\com\example\auth\controller\GlobalExceptionHandler.java
+E:\project\cloud-app\auth-service\src\main\java\com\example\auth\controller\MenuController.java
+E:\project\cloud-app\auth-service\src\main\java\com\example\auth\controller\TableController.java
+E:\project\cloud-app\auth-service\src\main\java\com\example\auth\mapper\SysMenuMapper.java
+E:\project\cloud-app\auth-service\src\main\java\com\example\auth\AuthApplication.java

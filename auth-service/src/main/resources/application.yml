@@ -1,0 +1,18 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: auth-service
+
+# JWT 配置（密钥务必生产环境改掉）
+jwt:
+  secret: cloud-app-secret-key-please-change-in-production-12345678
+  expire-hours: 24
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto

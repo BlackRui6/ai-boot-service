@@ -1,0 +1,15 @@
+com\example\auth\entity\User.class
+com\example\auth\controller\GlobalExceptionHandler.class
+com\example\auth\mapper\SysRoleMenuMapper.class
+com\example\auth\controller\RoleController.class
+com\example\auth\util\JwtUtil.class
+com\example\auth\entity\SysRoleMenu.class
+com\example\auth\mapper\UserMapper.class
+com\example\auth\entity\SysMenu.class
+com\example\auth\controller\TableController.class
+com\example\auth\controller\AuthController.class
+com\example\auth\AuthApplication.class
+com\example\auth\mapper\SysMenuMapper.class
+com\example\auth\service\impl\MenuServiceImpl.class
+com\example\auth\service\MenuService.class
+com\example\auth\controller\MenuController.class

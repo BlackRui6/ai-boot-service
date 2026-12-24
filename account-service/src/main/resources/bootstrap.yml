@@ -1,0 +1,28 @@
+# ============================================================
+# bootstrap.yml：比 application.yml 更早加载，专门放"连配置中心"的信息
+# （application.yml 里的 nacos.discovery 负责"注册"，这里负责"拉配置"）
+# ============================================================
+spring:
+  application:
+    name: account-service
+  profiles:
+    active: dev
+  cloud:
+    nacos:
+      # ===== 配置中心 =====
+      config:
+        server-addr: 127.0.0.1:30848
+        username: nacos
+        password: nacos
+        file-extension: yaml        # dataId 后缀，即 account-service-dev.yaml
+        # 默认 group=DEFAULT_GROUP，默认 namespace=public
+        # 引用公共配置（多个服务共享的数据库/Redis 等），多个用 - 列出
+        shared-configs:
+          - common.yaml
+      # ===== 服务注册（与 application.yml 保持一致，启动阶段也能注册） =====
+      discovery:
+        server-addr: 127.0.0.1:30848
+        username: nacos
+        password: nacos
+        ip: 127.0.0.1        # 强制注册 IP，避免选错 VMware/WSL 虚拟网卡
+        port: 18081

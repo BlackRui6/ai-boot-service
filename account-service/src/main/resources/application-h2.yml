@@ -1,0 +1,23 @@
+# ==============================
+# Profile: h2（默认，零配置内嵌数据库）
+# ==============================
+spring:
+  datasource:
+    # 数据持久化到项目根目录的 data/account.mv.db
+    url: jdbc:h2:file:./data/account;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: false
+
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      continue-on-error: true

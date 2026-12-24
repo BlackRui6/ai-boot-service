@@ -1,0 +1,4 @@
+com\example\book\entity\Book.class
+com\example\book\mapper\BookMapper.class
+com\example\book\service\BookService.class
+com\example\book\service\impl\BookServiceImpl.class
