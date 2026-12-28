@@ -4,6 +4,7 @@ import com.example.bootai.service.BootAiService;
 import com.example.common.BusinessException;
 import com.example.common.Result;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 import java.util.List;
 import java.util.Map;
@@ -52,6 +53,28 @@ public class BootAiController {
         return Result.success(bootAiService.listSessions());
     }
 
+    /** 新建会话 */
+    @PostMapping("/chat/sessions")
+    public Result<Map<String, Object>> createSession(@RequestBody(required = false) Map<String, Object> body) {
+        String title = body == null || body.get("title") == null ? null : String.valueOf(body.get("title"));
+        return Result.success(bootAiService.createSession(title));
+    }
+
+    /** 删除会话（同时删除其消息） */
+    @DeleteMapping("/chat/sessions/{id}")
+    public Result<Void> deleteSession(@PathVariable Long id) {
+        bootAiService.deleteSession(id);
+        return Result.success();
+    }
+
+    /** 修改会话名称 */
+    @PutMapping("/chat/sessions/{id}")
+    public Result<Map<String, Object>> renameSession(@PathVariable Long id,
+                                                     @RequestBody Map<String, Object> body) {
+        String title = body == null || body.get("title") == null ? null : String.valueOf(body.get("title"));
+        return Result.success(bootAiService.renameSession(id, title));
+    }
+
     @GetMapping("/chat/sessions/{id}/messages")
     public Result<List<Map<String, Object>>> messages(@PathVariable Long id) {
         return Result.success(bootAiService.listMessages(id));
@@ -62,6 +85,23 @@ public class BootAiController {
                                             @RequestBody Map<String, Object> body) {
         String content = body.get("content") == null ? null : String.valueOf(body.get("content"));
         return Result.success(bootAiService.sendMessage(id, content));
+    }
+
+    /**
+     * 流式对话（SSE）
+     * 请求体：{ sessionId, content, params: { model, temperature, kb, topk, rag, inject, pii, tool, cache, moderate } }
+     * 返回 text/event-stream，事件：token（增量内容）/ done（完成元信息）/ error
+     */
+    @PostMapping(value = "/chat/stream", produces = "text/event-stream;charset=UTF-8")
+    public SseEmitter stream(@RequestBody Map<String, Object> body) {
+        Long sessionId = body.get("sessionId") == null ? null : Long.valueOf(String.valueOf(body.get("sessionId")));
+        String content = body.get("content") == null ? null : String.valueOf(body.get("content"));
+        @SuppressWarnings("unchecked")
+        Map<String, Object> params = body.get("params") instanceof Map
+                ? (Map<String, Object>) body.get("params") : null;
+        SseEmitter emitter = new SseEmitter(120_000L);
+        bootAiService.streamChat(sessionId, content, params, emitter);
+        return emitter;
     }
 
     @PutMapping("/chat/sessions/{id}/active")

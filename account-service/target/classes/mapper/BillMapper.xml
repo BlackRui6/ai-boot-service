@@ -57,4 +57,20 @@
         ORDER BY bill_date ASC
     </select>
 
+    <select id="query" resultMap="BillMap">
+        SELECT * FROM bill
+        <where>
+            <if test="bookId != null">AND bill_book_id = #{bookId}</if>
+            <if test="year != null">AND YEAR(bill_date) = #{year}</if>
+            <if test="start != null">AND bill_date &gt;= #{start}</if>
+            <if test="end != null">AND bill_date &lt;= #{end}</if>
+            <if test="categoryId != null">AND category_id = #{categoryId}</if>
+            <if test="minAmount != null">AND amount &gt;= #{minAmount}</if>
+            <if test="maxAmount != null">AND amount &lt;= #{maxAmount}</if>
+            <if test="keyword != null and keyword != ''">AND note LIKE CONCAT('%', #{keyword}, '%')</if>
+            <if test="type != null">AND type = #{type}</if>
+        </where>
+        ORDER BY bill_date DESC, id DESC
+    </select>
+
 </mapper>

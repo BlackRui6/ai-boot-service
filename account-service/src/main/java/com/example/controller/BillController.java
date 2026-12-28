@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
@@ -68,5 +69,23 @@ public class BillController {
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate start,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate end) {
         return Result.success(service.chartStatistics(bookId, start, end));
+    }
+
+    /**
+     * 账单综合查询：按年度 / 日期区间 / 分类 / 金额区间 / 内容关键字 / 类型筛选，全部参数可选
+     */
+    @GetMapping("/query")
+    public Result<List<Bill>> query(
+            @RequestParam(required = false) Long bookId,
+            @RequestParam(required = false) Integer year,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate start,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate end,
+            @RequestParam(required = false) Long categoryId,
+            @RequestParam(required = false) BigDecimal minAmount,
+            @RequestParam(required = false) BigDecimal maxAmount,
+            @RequestParam(required = false) String keyword,
+            @RequestParam(required = false) Bill.Type type) {
+        return Result.success(service.query(bookId, year, start, end, categoryId,
+                minAmount, maxAmount, keyword, type));
     }
 }

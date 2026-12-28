@@ -2,5 +2,7 @@ E:\project\cloud-app\bootai-service\src\main\java\com\example\bootai\BootAiAppli
 E:\project\cloud-app\bootai-service\src\main\java\com\example\bootai\controller\GlobalExceptionHandler.java
 E:\project\cloud-app\bootai-service\src\main\java\com\example\bootai\controller\BootAiController.java
 E:\project\cloud-app\bootai-service\src\main\java\com\example\bootai\service\BootAiService.java
+E:\project\cloud-app\bootai-service\src\main\java\com\example\bootai\client\LlmClient.java
 E:\project\cloud-app\bootai-service\src\main\java\com\example\bootai\mapper\BootAiMapper.java
+E:\project\cloud-app\bootai-service\src\main\java\com\example\bootai\config\LlmProperties.java
 E:\project\cloud-app\bootai-service\src\main\java\com\example\bootai\service\impl\BootAiServiceImpl.java

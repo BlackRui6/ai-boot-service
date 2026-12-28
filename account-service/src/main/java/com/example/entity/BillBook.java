@@ -22,6 +22,9 @@ public class BillBook {
     /** 账本名称 */
     private String name;
 
+    /** 账本图标 */
+    private String icon;
+
     /** 描述 */
     private String description;
 

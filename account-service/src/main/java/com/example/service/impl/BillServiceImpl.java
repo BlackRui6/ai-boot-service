@@ -114,4 +114,15 @@ public class BillServiceImpl implements BillService {
         result.put("byDate", billMapper.sumByDate(bookId, start, end));
         return result;
     }
+
+    @Override
+    public List<Bill> query(Long bookId, Integer year, LocalDate start, LocalDate end,
+                            Long categoryId, BigDecimal minAmount,
+                            BigDecimal maxAmount, String keyword, Bill.Type type) {
+        if (bookId != null) {
+            billBookService.get(bookId);
+        }
+        return billMapper.query(bookId, year, start, end, categoryId,
+                minAmount, maxAmount, keyword, type);
+    }
 }

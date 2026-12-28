@@ -29,4 +29,9 @@ public interface BillService {
 
     /** 图表统计：按分类、按日期汇总 */
     Map<String, Object> chartStatistics(Long bookId, LocalDate start, LocalDate end);
+
+    /** 账单综合查询（年度/日期/分类/金额/内容/类型，均可选） */
+    List<Bill> query(Long bookId, Integer year, LocalDate start, LocalDate end,
+                     Long categoryId, java.math.BigDecimal minAmount,
+                     java.math.BigDecimal maxAmount, String keyword, Bill.Type type);
 }

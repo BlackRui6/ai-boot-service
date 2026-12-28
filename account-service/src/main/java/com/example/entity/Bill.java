@@ -32,6 +32,9 @@ public class Bill {
     /** 分类 */
     private Long categoryId;
 
+    /** 图标（可选，覆盖分类默认图标；为空时显示分类图标） */
+    private String icon;
+
     /** 类型 */
     @TableField("type")
     private Type type;

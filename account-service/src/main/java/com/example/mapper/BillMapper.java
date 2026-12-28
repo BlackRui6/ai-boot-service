@@ -56,4 +56,17 @@ public interface BillMapper extends BaseMapper<Bill> {
     List<java.util.Map<String, Object>> sumByDate(@Param("bookId") Long bookId,
                                                   @Param("start") LocalDate start,
                                                   @Param("end") LocalDate end);
+
+    /**
+     * 账单综合查询：年度 / 日期范围 / 分类 / 金额区间 / 内容关键字 / 类型，全部可选
+     */
+    List<Bill> query(@Param("bookId") Long bookId,
+                     @Param("year") Integer year,
+                     @Param("start") LocalDate start,
+                     @Param("end") LocalDate end,
+                     @Param("categoryId") Long categoryId,
+                     @Param("minAmount") BigDecimal minAmount,
+                     @Param("maxAmount") BigDecimal maxAmount,
+                     @Param("keyword") String keyword,
+                     @Param("type") Bill.Type type);
 }

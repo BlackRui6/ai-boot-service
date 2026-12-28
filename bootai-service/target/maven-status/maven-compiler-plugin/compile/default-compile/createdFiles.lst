@@ -1,6 +1,8 @@
 com\example\bootai\controller\BootAiController.class
 com\example\bootai\BootAiApplication.class
+com\example\bootai\config\LlmProperties.class
 com\example\bootai\controller\GlobalExceptionHandler.class
+com\example\bootai\client\LlmClient.class
 com\example\bootai\mapper\BootAiMapper.class
 com\example\bootai\service\impl\BootAiServiceImpl.class
 com\example\bootai\service\BootAiService.class

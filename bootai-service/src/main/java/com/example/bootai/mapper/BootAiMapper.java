@@ -39,11 +39,23 @@ public interface BootAiMapper {
     @Update("UPDATE bootai_chat_session SET active = CASE WHEN id = #{id} THEN 1 ELSE 0 END")
     void setActiveSession(@Param("id") Long id);
 
+    @Delete("DELETE FROM bootai_chat_message WHERE session_id = #{sessionId}")
+    int deleteMessagesBySession(@Param("sessionId") Long sessionId);
+
+    @Delete("DELETE FROM bootai_chat_session WHERE id = #{id}")
+    int deleteSession(@Param("id") Long id);
+
+    @Select("SELECT id, title FROM bootai_chat_session ORDER BY sort DESC LIMIT 1")
+    Map<String, Object> latestSession();
+
     @Select("SELECT COUNT(*) AS c FROM bootai_chat_session WHERE id = #{id}")
     int countSession(@Param("id") Long id);
 
     @Select("SELECT id, title, tm, active FROM bootai_chat_session WHERE id = #{id}")
     Map<String, Object> getSession(@Param("id") Long id);
+
+    @Update("UPDATE bootai_chat_session SET title = #{title} WHERE id = #{id}")
+    int updateSessionTitle(@Param("id") Long id, @Param("title") String title);
 
     @Insert("INSERT INTO bootai_chat_session(title, tm, active, sort) VALUES (#{title}, #{tm}, 1, 99)")
     void insertSession(@Param("title") String title, @Param("tm") String tm);

@@ -17,11 +17,32 @@ public interface BootAiService {
     /** 能力中心：某会话的消息列表 */
     java.util.List<Map<String, Object>> listMessages(Long sessionId);
 
-    /** 能力中心：发送一条消息（写入用户问题 + 占位回答，返回新消息） */
+    /** 能力中心：发送一条消息（同步：调用真实大模型，写入用户问题 + 回答，返回新消息） */
     Map<String, Object> sendMessage(Long sessionId, String content);
+
+    /**
+     * 能力中心：流式对话（SSE）
+     * 事件：token（增量内容）/ done（完成，带元信息）/ error（出错）
+     *
+     * @param sessionId 会话ID
+     * @param content   用户输入
+     * @param params    推理参数：model、temperature、kb、topk、开关 rag/inject/pii/tool/cache/moderate
+     * @param emitter   SSE 发射器
+     */
+    void streamChat(Long sessionId, String content, Map<String, Object> params,
+                    org.springframework.web.servlet.mvc.method.annotation.SseEmitter emitter);
 
     /** 能力中心：切换当前会话 */
     void activateSession(Long sessionId);
+
+    /** 能力中心：新建会话 */
+    Map<String, Object> createSession(String title);
+
+    /** 能力中心：删除会话（同时删除其消息） */
+    void deleteSession(Long sessionId);
+
+    /** 能力中心：修改会话名称 */
+    Map<String, Object> renameSession(Long sessionId, String title);
 
     /** 资源中心：按类型查询资源 */
     java.util.List<Map<String, Object>> listResources(String type);

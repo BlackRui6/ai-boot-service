@@ -84,10 +84,10 @@ public class AuthGlobalFilter implements GlobalFilter, Ordered {
                 role = "user";
             }
 
-            // 接口级权限：管理类写操作只允许 admin
+            // 接口级权限：管理类写操作只允许管理员（admin / super_admin）
             String method = request.getMethodValue();
             boolean isWrite = "POST".equals(method) || "PUT".equals(method) || "DELETE".equals(method);
-            if (isWrite && isAdminWritePath(path) && !"admin".equals(role)) {
+            if (isWrite && isAdminWritePath(path) && !isAdminRole(role)) {
                 return forbidden(exchange, "无权限：该操作仅管理员可执行");
             }
 
@@ -109,6 +109,11 @@ public class AuthGlobalFilter implements GlobalFilter, Ordered {
             }
         }
         return false;
+    }
+
+    /** 管理员角色：admin 或 super_admin */
+    private boolean isAdminRole(String role) {
+        return "admin".equals(role) || "super_admin".equals(role);
     }
 
     private Mono<Void> forbidden(ServerWebExchange exchange, String msg) {

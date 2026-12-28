@@ -68,6 +68,7 @@ INSERT IGNORE INTO sys_menu (id, parent_id, name, path, component, icon, sort, t
 (11, 1, '账单明细', '/',          'Dashboard', NULL,      1, 'M', NULL, 1),
 (12, 1, '收支分类', '/categories', 'Categories', NULL,      2, 'M', 'account:category:manage', 1),
 (13, 1, '账本管理', '/books',      'Books',     NULL,      3, 'M', 'account:book:manage', 1),
+(14, 1, '账单查询', '/bill-query', 'BillQuery', NULL,      4, 'M', 'account:bill:query', 1),
 -- 天气模块（目录）
 (2,  0, '天气模块', NULL,         NULL,        'Sunny',   2, 'D', NULL, 1),
 (21, 2, '天气查询', '/weather',    'Weather',   NULL,      1, 'M', NULL, 1),
@@ -77,11 +78,11 @@ INSERT IGNORE INTO sys_menu (id, parent_id, name, path, component, icon, sort, t
 
 -- 普通用户：记账模块 + 天气模块 + 图书模块（不含管理员专属菜单）
 INSERT IGNORE INTO sys_role_menu (role_code, menu_id) VALUES
-('user', 1), ('user', 11), ('user', 2), ('user', 21), ('user', 3), ('user', 31);
+('user', 1), ('user', 11), ('user', 14), ('user', 2), ('user', 21), ('user', 3), ('user', 31);
 
 -- 管理员：全部菜单
 INSERT IGNORE INTO sys_role_menu (role_code, menu_id) VALUES
-('admin', 1), ('admin', 11), ('admin', 12), ('admin', 13),
+('admin', 1), ('admin', 11), ('admin', 12), ('admin', 13), ('admin', 14),
 ('admin', 2), ('admin', 21), ('admin', 3), ('admin', 31);
 
 -- 系统管理菜单（角色管理，仅管理员可见）
