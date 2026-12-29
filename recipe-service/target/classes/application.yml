@@ -1,0 +1,28 @@
+# ============================================================
+# application.yml：只放"本地固定不变"的配置
+# 数据源（recipe_db）在 Nacos 的 recipe-service-dev.yaml
+# ============================================================
+server:
+  port: 8085
+
+spring:
+  application:
+    name: recipe-service
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 200MB
+      max-request-size: 200MB
+
+# 本地上传文件保存目录（图片/视频）
+recipe:
+  upload:
+    dir: E:/project/uploads/recipe
+
+# ===== MyBatis-Plus（本地固定） =====
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
