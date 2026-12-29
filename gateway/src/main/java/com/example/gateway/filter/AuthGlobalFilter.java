@@ -38,7 +38,8 @@ public class AuthGlobalFilter implements GlobalFilter, Ordered {
     private static final String[] WHITE_LIST = {
         "/api/auth/login",
         "/api/auth/register",
-        "/api/auth/"            // auth-service 下所有接口都放行
+        "/api/auth/",           // auth-service 下所有接口都放行
+        "/api/recipe/recipe/files/"  // 菜谱上传的图片/视频静态资源，<img>/<video> 直接访问
     };
 
     /**
@@ -52,8 +53,15 @@ public class AuthGlobalFilter implements GlobalFilter, Ordered {
         // BootAI 管理类写操作（新增资源 / 保存节点 / 切换安全策略）仅管理员可执行
         "/api/bootai/bootai/resources",
         "/api/bootai/bootai/flow",
-        "/api/bootai/bootai/admin"
+        "/api/bootai/bootai/admin",
+        // 菜谱管理（新增/编辑/删除菜谱）仅管理员可执行
+        "/api/recipe/recipe"
     };
+
+    /**
+     * 虽在管理员写前缀下，但普通用户也可执行的写操作后缀（收藏/取消收藏）
+     */
+    private static final String USER_WRITE_SUFFIX = "/favorite";
 
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
@@ -103,6 +111,10 @@ public class AuthGlobalFilter implements GlobalFilter, Ordered {
     }
 
     private boolean isAdminWritePath(String path) {
+        // 收藏/取消收藏：普通用户也可执行，不受管理员限制
+        if (path.endsWith(USER_WRITE_SUFFIX)) {
+            return false;
+        }
         for (String prefix : ADMIN_WRITE_PREFIXES) {
             if (path.startsWith(prefix)) {
                 return true;

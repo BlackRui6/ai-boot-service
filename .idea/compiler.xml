@@ -10,6 +10,7 @@
         <module name="auth-service" />
         <module name="book-service" />
         <module name="common" />
+        <module name="recipe-service" />
         <module name="weather-service" />
         <module name="account-service" />
         <module name="gateway" />
@@ -25,6 +26,7 @@
       <module name="bootai-service" options="-parameters" />
       <module name="common" options="-parameters" />
       <module name="gateway" options="-parameters" />
+      <module name="recipe-service" options="-parameters" />
       <module name="weather-service" options="-parameters" />
     </option>
   </component>

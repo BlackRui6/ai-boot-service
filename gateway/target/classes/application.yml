@@ -61,3 +61,11 @@ spring:
             - Path=/api/bootai/**
           filters:
             - StripPrefix=2
+        # 菜谱模块：recipe-service 的 controller 是 /recipe/**
+        # 前端 /api/recipe/recipe/list → StripPrefix=2 去掉 /api/recipe → /recipe/list
+        - id: recipe-service
+          uri: http://127.0.0.1:8085
+          predicates:
+            - Path=/api/recipe/**
+          filters:
+            - StripPrefix=2
